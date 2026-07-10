@@ -676,6 +676,33 @@
   .evid li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--ai)}
   .evid li .src{color:var(--muted)}
   .jdone-sum{font-size:12.5px;color:var(--muted);padding:0 16px 13px;display:flex;gap:14px;flex-wrap:wrap}
+
+  /* ===== controls management (AI-Copilot) ===== */
+  .ctrl-wrap{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+  @media(max-width:1000px){.ctrl-wrap{grid-template-columns:1fr}}
+  .appr-row{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2)}
+  .appr-row:last-child{border-bottom:none}
+  .appr-main{flex:1;min-width:0}
+  .appr-main .at{font-size:13px;font-weight:600}
+  .appr-main .aby{font-size:11px;color:var(--ai);margin-top:2px}
+  .appr-main .ad{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.5}
+  .appr-main .aimp{display:inline-block;font-size:10.5px;color:var(--muted);background:var(--line2);border-radius:5px;padding:2px 8px;margin-top:8px}
+  .appr-act{display:flex;gap:8px;flex:none}
+  .cc-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line2);cursor:pointer}
+  .cc-item:last-child{border-bottom:none}
+  .cc-item:hover{background:#f7f9fb}
+  .cc-item.sel{background:var(--ai-bg)}
+  .cc-dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .cc-dot.ok{background:var(--green)} .cc-dot.break{background:var(--red)}
+  .cc-nm{flex:1;min-width:0}
+  .cc-nm .n{font-size:12.5px;font-weight:600;line-height:1.2}
+  .cc-nm .m{font-size:10.5px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-top:2px}
+  .cd-kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line2);padding:6px 0;font-size:12.5px}
+  .cd-kv:last-child{border-bottom:none}
+  .cd-kv .k{color:var(--muted)} .cd-kv .v{font-family:'IBM Plex Mono',monospace}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:#fff;font-size:12.5px;font-weight:500;padding:11px 16px;border-radius:9px;box-shadow:0 10px 30px rgba(16,32,46,.28);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:460px;display:flex;align-items:center;gap:9px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast .tk{width:7px;height:7px;border-radius:50%;background:#3fd39a;flex:none}
 </style>
 </head>
 <body>
@@ -721,19 +748,19 @@
     <div class="flow-label">Your functions today <span class="muted">the functions you own · overnight status and what needs you · open one to work it end to end</span></div>
     <div class="funcgrid">
 
-      <div class="ftile act" onclick="openJourney('j-distributions')">
+      <div class="ftile act" onclick="openJourney('distributions')">
         <div class="ft-top"><span class="ft-ic" style="background:#E8EEF7;color:#2A5C8A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v13M6 11l6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><div class="ft-nm">Distributions &amp; Disbursements</div><div class="ft-sub">Daily cash reconciliation</div></div></div>
         <div class="ft-line">Overnight cash proof is out of balance on one payment segment — a returned payment needs its net, federal and state amounts credited back.</div>
         <div class="ft-foot"><span class="pstat hold">needs review</span><span class="ft-you">1 needs you</span><span class="ft-open">Open<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </div>
 
-      <div class="ftile act" onclick="openException('writeback-fees')">
+      <div class="ftile act" onclick="openJourney('fees')">
         <div class="ft-top"><span class="ft-ic" style="background:var(--logic-bg);color:var(--logic)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="17" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg></span><div><div class="ft-nm">Fee Billing &amp; Revenue</div><div class="ft-sub">Quarterly fee run</div></div></div>
         <div class="ft-line">Fee offset postings are validated and staged for write-back to AM Trust — awaiting your maker-checker sign-off before release.</div>
         <div class="ft-foot"><span class="pstat run">approval pending</span><span class="ft-you">1 needs you</span><span class="ft-open">Open<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </div>
 
-      <div class="ftile act" onclick="openException('gef-price')">
+      <div class="ftile act" onclick="openJourney('pricing')">
         <div class="ft-top"><span class="ft-ic" style="background:var(--control-bg);color:var(--control)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="ft-nm">Pricing &amp; Valuation</div><div class="ft-sub">Stale / missing prices</div></div></div>
         <div class="ft-line">A vendor price breached the day-over-day tolerance at market open; AI has a verified secondary quote ready to substitute.</div>
         <div class="ft-foot"><span class="pstat hold">needs review</span><span class="ft-you">1 needs you</span><span class="ft-open">Open<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -745,7 +772,7 @@
         <div class="ft-foot"><span class="pstat hold">1 parked</span><span class="ft-open">Open<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </div>
 
-      <div class="ftile" onclick="openException('sm-fed')">
+      <div class="ftile" onclick="routeTo('controls')">
         <div class="ft-top"><span class="ft-ic" style="background:var(--green-bg);color:var(--green)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.4-7 9-4-1.6-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="ft-nm">Reconciliation &amp; controls</div><div class="ft-sub">Security master · cash</div></div></div>
         <div class="ft-line">Security Master prices disagree with the authoritative U.S. Treasury source on 11 instruments, clustered into 3 patterns for review.</div>
         <div class="ft-foot"><span class="pstat hold">analyst-led</span><span class="ft-open">Open<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -762,7 +789,7 @@
   </section>
 
   <!-- ================= FUNCTION JOURNEY ================= -->
-  <section class="view" id="j-distributions"><div id="jrnBody"></div></section>
+  <section class="view" id="journey"><div id="jrnBody"></div></section>
 
   <!-- ================= EXCEPTIONS ================= -->
   <section class="view" id="exceptions">
@@ -1754,7 +1781,7 @@ function showView(id){
 }
 function syncNav(){
   const activeView=document.querySelector('.view.active')?.id;
-  const navFor = activeView==='reports' ? 'data-analysis' : activeView;
+  const navFor = activeView==='reports' ? 'data-analysis' : (activeView==='journey' ? 'dashboard' : activeView);
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.getAttribute('data-nav')===navFor));
 }
 function routeTo(id){
@@ -1765,9 +1792,9 @@ function routeTo(id){
   else if(id==='data-analysis') renderDataAnalysis();
   else if(id==='reports') renderReports();
   else if(id==='actions') renderActions();
-  else if(id && id.indexOf('j-')===0){ if(journeyState.view!==id){journeyState.view=id;journeyState.step=journeyState.start;journeyState.mc=0;journeyState.reject=false;} renderJourney(); }
+  else if(id==='journey'){ renderJourney(); }
 }
-function openJourney(id){ journeyState.view=id; journeyState.step=journeyState.start; journeyState.mc=0; journeyState.reject=false; routeTo(id); }
+function openJourney(key){ const J=journeys[key]; if(!J)return; journeyState.key=key; journeyState.step=J.start; journeyState.mc=0; journeyState.reject=false; routeTo('journey'); }
 function openException(id){ activeExc=id; routeTo('exceptions'); }
 document.querySelectorAll('.nav-item').forEach(n=>n.onclick=()=>routeTo(n.getAttribute('data-nav')));
 
@@ -2024,23 +2051,90 @@ const CONTROLS=[
   {id:'C-FE-07',name:'Fee GL compare',type:'Reconciliation',pass:99,last:'30 Jun 06:40',status:'ok',thr:'Variance > $500'},
   {id:'C-CM-08',name:'Completeness — feed arrival',type:'Completeness',pass:94,last:'30 Jun 06:00',status:'ok',thr:'All feeds by 06:00'}
 ];
+/* ===== Controls Management (AI-Copilot) ===== */
+const CTRL_META={
+ 'C-SM-01':{owner:'M. Ortega',ver:'v12',src:'Data Integrity Policy \u00a72',
+   runs:[['30 Jun 06:10','break','11 flagged'],['29 Jun 06:10','pass','0 flagged'],['28 Jun 06:10','pass','0 flagged']],
+   reso:{conf:95,steps:['Confirm the 11 flagged Treasury instruments against the authoritative U.S. Treasury (Fed) source.','Change the 6 stale long-end prices to the Fed value; confirm the 3 bill-rate timing differences as correct at cutoff; treat the 2 outliers as bad ticks.','Route the price changes through maker-checker and write back to AM Trust.'],
+     evidence:[['11 of 15 Treasury instruments diverge beyond tolerance','Control run 30 Jun 06:10'],['Divergence clusters: stale long-end, bill-rate timing, outlier ticks','Security master vs Fed comparison']]},
+   narr:'Verifies that Security Master prices and rates for Treasury instruments match the authoritative U.S. Treasury (Fed) source within tolerance (price \u00b10.10, rate \u00b10.03) each business day before strike. Breaks route to Exceptions for review; corrected values write back to AM Trust under maker-checker. Mapped to Reg 9 fiduciary valuation and SOX ICFR.'},
+ 'C-RC-03':{owner:'M. Ortega',ver:'v12',src:'Reconciliation Policy \u00a72',
+   runs:[['30 Jun 06:20','break','1 break $6.5k'],['29 Jun 06:20','pass','0'],['28 Jun 06:20','pass','0']],
+   reso:{conf:92,steps:['Open the single cash break ($6,550) — a returned ACH in EB Distributions, already under work in that function\u2019s journey.','No recalibration needed: the break is a genuine one-off, not a threshold problem — the $10,000 tolerance is behaving correctly.','This control returns to passing automatically once the credit-back posts in Exceptions.'],
+     evidence:[['1 break of $6,550 against a $10,000 tolerance','Control run 30 Jun 06:20'],['30-day break rate 0.4% — within expected range','Control health history']]},
+   narr:'Reconciles cash positions against the custodian each business day and flags any break above $10,000. Breaks route to Exceptions with ownership and SLA. Mapped to Reg 9 and SOX ICFR.'},
+ 'C-NV-05':{owner:'A. Lin',ver:'v9',src:'NAV Policy \u00a73',
+   runs:[['30 Jun 06:35','break','1 fund'],['29 Jun 06:35','pass','0'],['28 Jun 06:35','pass','0']],
+   reso:{conf:90,steps:['Review the single flagged fund — its per-unit NAV moved beyond the 2-sigma oscillation band.','AI attribution traces the move to one holding marked down after an issuer credit downgrade — a genuine market event, not an error.','Validate and release with the attribution documented; no recalibration required.'],
+     evidence:[['1 fund beyond 2-sigma versus prior NAV','Control run 30 Jun 06:35'],['Move attributable to a single downgraded holding','NAV attribution']]},
+   narr:'Checks each fund\u2019s per-unit NAV against its prior value and flags moves beyond 2 sigma. Legitimate moves are validated with attribution; suspected errors route to Exceptions. Mapped to Reg 9 valuation and SOX ICFR.'},
+ 'C-RC-02':{owner:'M. Ortega',ver:'v12',src:'Reconciliation Policy \u00a71',runs:[['30 Jun 06:20','pass','0'],['29 Jun 06:20','pass','0']],narr:'Reconciles positions against the custodian each business day; flags breaks above $10,000. Mapped to Reg 9 and SOX ICFR.'},
+ 'C-PR-04':{owner:'A. Lin',ver:'v6',src:'Valuation Policy \u00a72.4',runs:[['30 Jun 06:05','pass','0'],['29 Jun 06:05','pass','0']],narr:'Flags any security whose day-over-day price move exceeds 3%. Breaks route to Pricing for waterfall review. Mapped to Reg 9 valuation.'},
+ 'C-AC-06':{owner:'Control',ver:'2026',src:'Access Policy',runs:[['29 Jun 22:00','pass','certified']],narr:'Quarterly certification of mainframe access entitlements against role. Mapped to SOX access controls and Reg 9.'},
+ 'C-FE-07':{owner:'A. Lin',ver:'v5',src:'Fee Policy \u00a72',runs:[['30 Jun 06:40','pass','0']],narr:'Compares billed fees against the general ledger and flags variances above $500. Mapped to SOX ICFR.'},
+ 'C-CM-08':{owner:'Ops',ver:'v3',src:'Ops Standing Data',runs:[['30 Jun 06:00','pass','all in']],narr:'Confirms all source feeds arrive by 06:00; late feeds raise an alert. Operational completeness control.'}
+};
+let APPROVALS={
+  awaiting:[
+    {id:'a1',t:'Recalibrate — Cash reconciliation tolerance',by:'AI-Copilot draft · submitted by M. Ortega',d:'Raise the cash-break tolerance from $10,000 to $12,500 for FX-settled accounts, where timing differences self-clear within one business day.',imp:'Affects 214 FX-settled accounts'},
+    {id:'a2',t:'New control — Duplicate-payment guard',by:'AI-Copilot draft · submitted by A. Lin',d:'Flag any two disbursements to the same payee for the same amount within 24 hours, holding the second for review before release.',imp:'Distributions & Disbursements'}
+  ],
+  mine:[
+    {id:'m1',t:'Narrative update — Security Master vs Treasury',status:'Awaiting checker · R. Shah',when:'today 08:20'}
+  ]
+};
+let ctrlState={sel:'C-RC-03',tab:'awaiting',copilot:null};
+function selectControl(id){ ctrlState.sel=id; ctrlState.copilot=null; renderControls(); }
+function ctrlTab(t){ ctrlState.tab=t; renderControls(); }
+function apprAct(id){ APPROVALS.awaiting=APPROVALS.awaiting.filter(a=>a.id!==id); renderControls(); }
+function copilotSubmit(kind){ const c=CONTROLS.find(x=>x.id===ctrlState.sel); APPROVALS.mine.unshift({id:'m'+Date.now(),t:(kind==='narrative'?'Narrative update — ':'Resolution — ')+c.name,status:'Awaiting checker · R. Shah',when:'just now'}); ctrlState.copilot='submitted'; renderControls(); }
+function newControlDraft(){ const el=document.getElementById('ncIn'); const t=el&&el.value.trim()?el.value.trim():'New control'; APPROVALS.mine.unshift({id:'m'+Date.now(),t:'New control — '+(t.length>52?t.slice(0,52)+'\u2026':t),status:'Drafted by AI · awaiting checker',when:'just now'}); ctrlState.tab='mine'; renderControls(); }
+function ctrlDetail(id){
+  const c=CONTROLS.find(x=>x.id===id); const m=CTRL_META[id]||{}; const isBreak=c.status==='break';
+  let h=`<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div><div style="font-size:14px;font-weight:600">${c.name}</div><div style="font-size:11px;color:var(--muted);margin-top:3px" class="mono">${c.id} · ${c.type} · ${c.thr}</div></div>${isBreak?'<span class="sev block">Break</span>':'<span class="sev done">Passing</span>'}</div>`;
+  h+=`<div style="margin-top:12px"><div class="cd-kv"><span class="k">30-day pass rate</span><span class="v">${c.pass}%</span></div><div class="cd-kv"><span class="k">Last run</span><span class="v">${c.last}</span></div><div class="cd-kv"><span class="k">Owner</span><span class="v" style="font-family:inherit">${m.owner||'—'}</span></div><div class="cd-kv"><span class="k">Version</span><span class="v">${m.ver||'—'}</span></div><div class="cd-kv"><span class="k">Source</span><span class="v" style="font-family:inherit">${m.src||'—'}</span></div></div>`;
+  if(m.runs){ h+=`<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin:14px 0 4px">Recent runs</div>`+m.runs.map(r=>`<div class="cd-kv"><span class="k mono">${r[0]}</span><span>${r[1]==='break'?'<span class="sev block">break</span>':'<span class="sev done">pass</span>'} <span style="color:var(--muted);font-size:11px;margin-left:6px">${r[2]}</span></span></div>`).join(''); }
+  if(ctrlState.copilot==='submitted'){
+    h+=`<div class="ai-note" style="margin-top:16px;background:var(--green-bg);border-color:var(--green-line)"><div class="tag" style="color:var(--green)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Submitted for approval</div><p>Routed to your checker to co-sign — it now appears under <b>My submissions</b>. Self-approval is blocked; a different qualified person must approve before it commits.</p></div><div class="jact"><button class="btn ghost sm" onclick="selectControl('${id}')">Back to control</button></div>`;
+    return h;
+  }
+  h+=`<div class="rca-box" style="margin-top:16px"><div class="rh" style="display:flex;align-items:center;justify-content:space-between"><span>AI-Copilot</span>${isBreak&&m.reso?`<span style="color:var(--ai)">confidence ${m.reso.conf}%</span>`:''}</div>`;
+  if(isBreak&&m.reso){
+    h+=`<div style="font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:7px">Drafted resolution</div><ol style="margin:0 0 10px;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.65">`+m.reso.steps.map(s=>`<li>${s}</li>`).join('')+`</ol>`;
+    h+=`<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)">Evidence</div><ul class="evid">`+m.reso.evidence.map(e=>`<li>${e[0]} <span class="src">— ${e[1]}</span></li>`).join('')+`</ul>`;
+    h+=`<div class="jact"><button class="btn primary" onclick="copilotSubmit('resolution')">Accept &amp; submit for approval</button><button class="btn ghost" onclick="copilotSubmit('resolution')">Edit &amp; submit</button><span class="note">AI drafts — you approve, a second checker signs off material change.</span></div>`;
+  } else {
+    h+=`<p style="margin:0;font-size:12.5px;color:var(--ink2);line-height:1.55">This control is passing. AI-Copilot can draft or refresh its Reg 9 / SOX control narrative for attestation.</p>`;
+  }
+  h+=`<details style="margin-top:12px"><summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--ai)">Draft the control narrative</summary><div style="margin-top:9px;font-size:12.5px;color:var(--ink2);line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px">${m.narr||'—'}</div><div class="jact"><button class="btn ai sm" onclick="copilotSubmit('narrative')">Submit narrative for approval</button></div></details>`;
+  h+=`</div>`;
+  return h;
+}
 function renderControls(){
   const b=document.getElementById('controlsBody'); if(!b)return;
   const breaks=CONTROLS.filter(c=>c.status==='break').length, avg=Math.round(CONTROLS.reduce((a,c)=>a+c.pass,0)/CONTROLS.length);
-  const rows=CONTROLS.map(c=>`<div class="ctrl-row"><div><div style="font-weight:600">${c.name}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${c.id} · ${c.type} · ${c.thr}</div></div>
-    <div><div class="passbar"><i style="width:${c.pass}%"></i></div><div style="font-size:10px;color:var(--muted);margin-top:3px" class="mono">${c.pass}%</div></div>
-    <div class="mono" style="font-size:11px;color:var(--muted)">${c.last}</div>
-    <div>${c.status==='break'?`<button class="btn subtle" style="font-size:11px;padding:4px 10px" onclick="openException('sm-fed')">Review break</button>`:'<span class="sev done">Passing</span>'}</div></div>`).join('');
-  b.innerHTML=`<div class="section-head"><h2>Controls</h2><div class="hint">Manage · build · execute · report — the control discipline</div></div>
+  const awaiting=APPROVALS.awaiting, mine=APPROVALS.mine;
+  let appr;
+  if(ctrlState.tab==='awaiting'){
+    appr = awaiting.length ? awaiting.map(a=>`<div class="appr-row"><div class="appr-main"><div class="at">${a.t}</div><div class="aby">${a.by}</div><div class="ad">${a.d}</div><span class="aimp">${a.imp}</span></div><div class="appr-act"><button class="btn primary sm" onclick="apprAct('${a.id}')">Approve</button><button class="btn ghost sm" onclick="apprAct('${a.id}')">Send back</button></div></div>`).join('') + `<p class="foot-note" style="margin-top:10px">These were submitted by others — self-approval is blocked. Approving co-signs the change; it then commits under full dual-control evidence.</p>` : `<div style="font-size:12.5px;color:var(--muted);padding:10px 0">Nothing is awaiting your approval right now.</div>`;
+  } else {
+    appr = mine.length ? mine.map(a=>`<div class="appr-row"><div class="appr-main"><div class="at">${a.t}</div><div class="aby" style="color:var(--muted)">${a.status} · ${a.when}</div></div><span class="sev hold">Pending</span></div>`).join('') : `<div style="font-size:12.5px;color:var(--muted);padding:10px 0">You have no open submissions.</div>`;
+  }
+  const cat=CONTROLS.map(c=>`<div class="cc-item ${ctrlState.sel===c.id?'sel':''}" onclick="selectControl('${c.id}')"><span class="cc-dot ${c.status==='break'?'break':'ok'}"></span><div class="cc-nm"><div class="n">${c.name}</div><div class="m">${c.id} · ${c.pass}%</div></div>${c.status==='break'?'<span class="sev block">Break</span>':''}</div>`).join('');
+  b.innerHTML=`<div class="section-head"><h2>Controls Management</h2><div class="hint">Run, manage and attest controls · AI-Copilot drafts, you approve, a second checker signs anything material</div></div>
     <div class="kpis" style="margin-bottom:16px">
       <div class="kpi"><div class="k">Controls run today</div><div class="v">${CONTROLS.length}</div><div class="foot">across all functions</div></div>
       <div class="kpi good"><div class="k">Avg pass rate</div><div class="v">${avg}<small>%</small></div><div class="foot">30-day</div></div>
-      <div class="kpi warn"><div class="k">Open control breaks</div><div class="v">${breaks}</div><div class="foot">routed to Exceptions</div></div>
-      <div class="kpi"><div class="k">Attestations due</div><div class="v">1</div><div class="foot">period-end</div></div>
+      <div class="kpi warn"><div class="k">Open control breaks</div><div class="v">${breaks}</div><div class="foot">also shown in Exceptions</div></div>
+      <div class="kpi"><div class="k">Awaiting your approval</div><div class="v" style="color:var(--ai)">${awaiting.length}</div><div class="foot">maker-checker</div></div>
     </div>
-    <div class="pnl"><h3>Control catalog <span class="cnt"><button class="btn ghost" style="font-size:11px;padding:4px 11px" onclick="alert('Create control — opens the control builder: define condition, threshold, action, owner, and maker-checker governance.')">+ New control</button></span></h3>
-      <div class="ctrl-row h"><span>Control · definition</span><span>Pass rate</span><span>Last run</span><span></span></div>${rows}</div>
-    <p class="foot-note" style="margin-top:12px">Control breaks surface in <b>Exceptions</b> as work items and here as control health — one object, two lenses. A recurring break is worked here (recalibrate the control); a one-off is cleared in Exceptions.</p>`;
+    <div class="pnl" style="margin-bottom:16px"><h3>Approvals <span class="cnt"><span class="seg"><button class="${ctrlState.tab==='awaiting'?'on':''}" onclick="ctrlTab('awaiting')">Awaiting my approval (${awaiting.length})</button><button class="${ctrlState.tab==='mine'?'on':''}" onclick="ctrlTab('mine')">My submissions (${mine.length})</button></span></span></h3>${appr}</div>
+    <div class="ctrl-wrap">
+      <div class="pnl" style="padding:0"><h3 style="padding:14px 16px 10px;margin:0">Control catalog</h3><div>${cat}</div></div>
+      <div class="pnl">${ctrlDetail(ctrlState.sel)}</div>
+    </div>
+    <div class="pnl" style="margin-top:16px"><h3>Create a control</h3><p style="font-size:12.5px;color:var(--ink2);margin:0 0 11px;line-height:1.5">Describe a control in plain English. AI-Copilot drafts the condition, threshold, action and governance, then routes it to a checker before it runs.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="ncIn" placeholder="e.g. hold any duplicate payment to the same payee within 24 hours" style="flex:1;min-width:240px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px;color:var(--ink2)"><button class="btn ai" onclick="newControlDraft()">Draft with AI &amp; submit</button></div></div>
+    <p class="foot-note" style="margin-top:12px">Control breaks appear here as control health and in <b>Exceptions</b> as work items — one object, two lenses. AI-Copilot drafts resolutions and narratives; nothing changes state until a person approves, and material change requires a second checker.</p>`;
 }
 
 /* ================= DATA ANALYSIS ================= */
@@ -2099,7 +2193,7 @@ function renderDAResult(interp,res){
   w.innerHTML=`<div class="interp">${interp}</div>
     <div class="res-head"><span class="rh-t">Result</span><span class="rh-c">${res.rows.length} row${res.rows.length===1?'':'s'}${res.total&&res.total!==res.rows.length?' · from '+res.total+' matched':''}</span>
       <span class="flexspace" style="flex:1"></span>
-      <button class="btn subtle" style="font-size:11px;padding:5px 11px" onclick="alert('Saved as a personal analysis (ungoverned). Share or promote it from here.')">Save analysis</button>
+      <button class="btn subtle" style="font-size:11px;padding:5px 11px" onclick="showToast('Saved as a personal analysis (ungoverned). Share or promote it from here.')">Save analysis</button>
       <button class="btn primary" style="font-size:11px;padding:5px 11px" onclick="daPromote()">Promote to report</button></div>
     ${resultTable(res)}`;
 }
@@ -2146,7 +2240,7 @@ function renderReportView(){
   const r=REPORTS.find(x=>x.id===activeReport);
   const res=runQuery({ds:'securities',filters:[],groupBy:'fund',agg:'sum',measure:'mktValue'});
   const meta=[['Owner',r.owner],['Classification',r.cls==='reg'?'Regulatory / fiduciary':'Internal'],['Schedule',r.sched],['Version',r.ver],['Provenance',r.prov],['Sources','Security Master (certified)'],['Last run','30 Jun 07:15'],['Attestation',r.attest?'Due — fiduciary sign-off':'Not required']];
-  const attBtn = r.attest?`<button class="btn primary" style="font-size:11px;padding:5px 11px" onclick="alert('Fiduciary attestation recorded. Report released to recipients.')">Attest &amp; release</button>`:`<button class="btn subtle" style="font-size:11px;padding:5px 11px" onclick="alert('Report run. Distributed to recipients.')">Run now</button>`;
+  const attBtn = r.attest?`<button class="btn primary" style="font-size:11px;padding:5px 11px" onclick="showToast('Fiduciary attestation recorded. Report released to recipients.')">Attest &amp; release</button>`:`<button class="btn subtle" style="font-size:11px;padding:5px 11px" onclick="showToast('Report run. Distributed to recipients.')">Run now</button>`;
   rv.innerHTML=`<div class="pnl"><h3>${r.name} <span class="cnt">${r.sched}</span></h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:14px">${meta.map(m=>`<div class="rail-kv"><span class="rk">${m[0]}</span><span class="rv">${m[1]}</span></div>`).join('')}</div>
     <div class="res-head" style="margin-top:4px"><span class="rh-t">NAV by fund — sum of market value</span><span class="rh-c">generated from certified data</span>
@@ -2154,7 +2248,7 @@ function renderReportView(){
     ${resultTable(res)}
     <p class="foot-note" style="margin-top:10px">Lineage: every figure resolves to the certified Security Master and its owner. ${r.prov==='promoted from analysis'?'This report was promoted from a Data Analysis extract and carries that query as its definition.':'This report was configured directly by its owner.'}</p></div>`;
 }
-function promoSubmit(){ const cls=document.getElementById('promoClass').value; pendingPromo=null; alert('Submitted for '+(cls==='reg'?'regulatory approval (fiduciary + data-owner co-sign)':'internal checker approval')+'. On approval it registers in Reports with full lineage.'); renderReports(); }
+function promoSubmit(){ const cls=document.getElementById('promoClass').value; pendingPromo=null; showToast('Submitted for '+(cls==='reg'?'regulatory approval (fiduciary + data-owner co-sign)':'internal checker approval')+'. On approval it registers in Reports with full lineage.'); renderReports(); }
 
 /* ================= ACTIONS ================= */
 const ACTIONS=[
@@ -2175,6 +2269,9 @@ function renderActions(){
   b.querySelectorAll('[data-actgo]').forEach(el=>el.onclick=()=>{const a=ACTIONS[+el.getAttribute('data-actgo')];if(a.ex)openException(a.ex);else if(a.rpt)routeTo('reports');});
 }
 
+let toastT;
+function showToast(msg){ let t=document.getElementById('toast'); if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);} t.innerHTML='<span class="tk"></span>'+msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('show');},3200); }
+
 /* ================= function journeys ================= */
 const BLOCKS=[
   {k:'ingest',   l:'Ingest, Aggregate\n& Enrich', c:'#2A5C8A',        bg:'#E8EEF7'},
@@ -2188,9 +2285,10 @@ const BLOCKS=[
 ];
 const journeys={
   distributions:{
-    view:'j-distributions', title:'Distributions & Disbursements',
+    title:'Distributions & Disbursements',
     sub:'Daily cash reconciliation · 30 Jun 2026 · you are the assigned operator',
     banner:'AI-Alerts raised this overnight — the daily cash proof did not balance on one payment segment. Work it end to end below; each building block lights up as you go.',
+    doneMsg:'Journey complete — the segment is balanced, the reversal is posted and co-signed, and downstream owners are notified. Full maker-checker and evidence trail retained for examination.',
     start:2,
     steps:[
       {block:'ingest', when:'02:14', title:'Ingest overnight disbursement activity',
@@ -2243,10 +2341,109 @@ const journeys={
        detail:'Marks the day balanced and notifies the downstream owners of the change — the Tax Department (for the adjusted remittance) and plan-sponsor operations.',
        facts:[['Daily proof','balanced','pos'],['Notified','Tax Department · Sponsor ops']]},
     ]
+  },
+  fees:{
+    title:'Fee Billing & Revenue',
+    sub:'Quarterly fee run · Q2 2026 · you are the assigned operator',
+    banner:'The quarterly fee cycle is staged. Work it end to end below — compute, reconcile, clear the one exception, and release to AM Trust.',
+    doneMsg:'Journey complete — fees are computed and reconciled, the waiver is co-signed, the run is written back to AM Trust, and billed-vs-collected is published. Full evidence trail retained.',
+    start:2,
+    steps:[
+      {block:'ingest', when:'06:02', title:'Ingest the fee cycle',
+       summary:'2,140 accounts · Revport, AM Trust and PeopleSoft GL staged',
+       detail:'Pulled the quarter\u2019s fee inputs — Revport fee data, AM Trust account and asset balances, and the PeopleSoft general ledger — and keyed them to the common data model.',
+       facts:[['Accounts in scope','2,140'],['Fee schedules loaded','38'],['Sources','Revport · AM Trust · PeopleSoft GL']],
+       src:'Sources reconciled to the governed AAO data layer'},
+      {block:'calc', when:'06:09', title:'Compute fees',
+       summary:'$14.62M gross computed — tiered, flat, grantmaking and minimums applied',
+       detail:'Applied each account\u2019s governed fee schedule — tiered and flat rates, charitable-trust grantmaking fees, and minimums — from configuration rather than embedded logic.',
+       facts:[['Gross fees','$14.62M'],['Tiered schedules','1,760'],['Flat / minimum','380'],['Offset postings staged','142']],
+       src:'Rules: fee schedules · governed configuration (Fees & billing)'},
+      {block:'recon', kind:'action', action:'Open the flagged account', title:'Reconcile fees to the ledger',
+       summary:'GL, invoice and offset tie — one account billed above its agreement cap',
+       detail:'Matched computed fees against the invoice and the GL and reconciled the fee offsets in Frontier. Everything ties except one account whose billed fee exceeds the cap in its investment-management agreement.',
+       facts:[['GL / invoice match','2,139 of 2,140','pos'],['Above agreement cap','1','neg'],['Account','Cedar Ridge Foundation (endowment)']],
+       src:'Reconciliation run in Frontier · rule set \u201cQuarterly fee reconciliation\u201d'},
+      {block:'exc', kind:'ai', title:'Diagnose the capped account',
+       summary:'Billed fee exceeds the agreement cap — a fee waiver applies',
+       detail:'Account <b>Cedar Ridge Foundation</b> was billed <b>$41,800</b> against an agreement cap of <b>$35,000</b>.',
+       facts:[['Computed fee','$41,800','neg'],['Agreement cap','$35,000'],['Waiver required','$6,800','neg']],
+       ai:{conf:94,
+         cause:'The tiered schedule produced <b>$41,800</b>, but the client\u2019s agreement caps the annual fee at <b>$35,000</b>. A fee waiver of <b>$6,800</b> applies for the quarter, consistent with how this account was treated in the prior two quarters.',
+         evidence:[
+           ['Agreement fee cap: $35,000 per annum','Investment-management agreement \u00a75.1'],
+           ['Computed fee this quarter: $41,800','Fee calculation detail'],
+           ['Waiver applied in Q4 2025 and Q1 2026','Fee waiver history']
+         ]}},
+      {block:'controls', kind:'mc', title:'Approve the fee waiver',
+       summary:'Maker-checker — the waiver reduces billed revenue',
+       detail:'Because the waiver reduces billed revenue, a second qualified person must co-sign before the run is released. Self-approval is structurally blocked.',
+       facts:[['Maker','You · Fee Ops'],['Checker','A. Lin · Revenue'],['Waiver','$6,800']]},
+      {block:'writeback', kind:'action', action:'Release to AM Trust', title:'Write the fee run back',
+       summary:'142 offset postings released to AM Trust via the sanctioned service',
+       detail:'Releases the fee run — the 142 fee-offset postings and the approved waiver — to AM Trust through the platform\u2019s sanctioned write-back service. Replaces the old macro-driven screen entry.',
+       facts:[['Target','AM Trust (write)'],['Offset postings','142'],['Net billed','$14.61M']],
+       src:'Written back to AM Trust (system of record) via the sanctioned service'},
+      {block:'report', kind:'action', action:'Publish billed vs collected', title:'Publish billed-vs-collected',
+       summary:'Statements published · AI-Discovery explains the June collected dip',
+       detail:'Publishes the billed-vs-collected view for the quarter to Power BI for the fee team and client reporting.',
+       disc:{q:'Why is collected down in June?', a:'Collected is down 4.1% month-over-month, almost entirely from two large endowment accounts whose payments moved to a quarterly cycle — billing is unchanged, the cash simply arrives in July. Underlying billed revenue is flat.'},
+       src:'Published to Power BI · billed-vs-collected'},
+    ]
+  },
+  pricing:{
+    title:'Pricing & Valuation',
+    sub:'Stale / missing prices · 30 Jun 2026 · market open · you are the assigned operator',
+    banner:'AI-Alerts flagged a price that breached tolerance at market open. Diagnose it, apply the pricing waterfall, and release the corrected price end to end below.',
+    doneMsg:'Journey complete — the erroneous tick is replaced via the pricing waterfall, the correction is co-signed and written to the security master, and fund accounting is notified.',
+    start:2,
+    steps:[
+      {block:'ingest', when:'09:31', title:'Ingest market prices',
+       summary:'1,240 securities priced — Bloomberg, ICE and Fed treasury feeds',
+       detail:'Pulled the day\u2019s prices and rates from the vendor feeds and keyed them to the security master.',
+       facts:[['Securities priced','1,240'],['Feeds','Bloomberg · ICE · Fed treasury'],['As of','Market open']],
+       src:'Feeds consumed via the governed AAO data layer'},
+      {block:'controls', when:'09:33', title:'Run price tolerance & staleness checks',
+       summary:'1,238 within tolerance · 1 stale (auto-filled) · 1 tolerance breach',
+       detail:'Ran the automated day-over-day tolerance and staleness controls against every security. Two prices flagged for review.',
+       facts:[['Within tolerance','1,238','pos'],['Stale (auto-filled)','1'],['Tolerance breach','1','neg'],['Tolerance','15% day-over-day']],
+       src:'Controls: price tolerance & stale-price rule · governed configuration'},
+      {block:'exc', kind:'ai', title:'Diagnose the tolerance breach',
+       summary:'Vendor scaling error identified — a verified secondary quote is available',
+       detail:'A held position in <b>Meridian Industrials (MER)</b> priced at <b>$520.40</b> against a prior close of <b>$104.10</b> — a +399.9% move that breached the 15% tolerance and halted pricing for the Global Equity Fund.',
+       facts:[['Position','48,200 sh'],['Prior close','$104.10'],['Primary tick','$520.40','neg'],['Secondary (Bloomberg)','$104.85','pos'],['30-day range','$101.20 \u2013 $107.60']],
+       ai:{conf:96,
+         cause:'The primary tick of <b>$520.40</b> is inconsistent with the secondary Bloomberg quote (<b>$104.85</b>) and the 30-day range. The pattern matches a known vendor decimal/scaling fault — not a real move. No corporate action is on file today.',
+         evidence:[
+           ['Primary $520.40 vs secondary $104.85 — 4.96\u00d7 divergence','Vendor feed comparison'],
+           ['30-day range $101.20\u2013$107.60 — $520.40 far outside','Security master price history'],
+           ['No corporate action or split recorded today','Corporate actions calendar']
+         ]}},
+      {block:'calc', kind:'action', action:'Apply the waterfall', title:'Apply the pricing waterfall',
+       summary:'Tier-1 rejected · Tier-2 verified secondary $104.85 substituted',
+       detail:'Applies the governed pricing waterfall: the Tier-1 primary vendor price failed the tolerance control, so the Tier-2 verified secondary price is substituted. The Tier-3 fair-value model is not needed.',
+       facts:[['Tier 1 — primary','rejected (tolerance)','neg'],['Tier 2 — secondary','$104.85','pos'],['Tier 3 — fair value','not required'],['Fund NAV impact','+0.02%']],
+       src:'Rule: pricing waterfall · governed configuration (Pricing)'},
+      {block:'controls', kind:'mc', title:'Approve the price override',
+       summary:'Maker-checker — a manual price override feeds fund NAV',
+       detail:'Because a manual price override feeds the fund NAV, a second qualified person must co-sign before it posts. Self-approval is structurally blocked.',
+       facts:[['Maker','You · Securities Master'],['Checker','M. Ortega · Valuation'],['Override','$520.40 \u2192 $104.85']]},
+      {block:'writeback', kind:'action', action:'Post corrected price', title:'Write the corrected price back',
+       summary:'$104.85 posted to the security master · fund released to strike',
+       detail:'Posts the corrected price to the security master through the sanctioned write-back service, releasing the Global Equity Fund to strike.',
+       facts:[['Security','Meridian Industrials (MER)'],['Corrected price','$104.85'],['Target','Security master']],
+       src:'Written back to the security master (system of record) via the sanctioned service'},
+      {block:'report', kind:'action', action:'Update & notify', title:'Update valuation and notify',
+       summary:'Pricing refreshed · fund accounting notified of the NAV impact',
+       detail:'Refreshes the pricing and NAV impact and notifies fund accounting that the Global Equity Fund can proceed to strike.',
+       facts:[['Fund','Global Equity Fund'],['NAV impact','+0.02%'],['Notified','Fund accounting']],
+       src:'Published to Power BI · pricing & NAV impact'},
+    ]
   }
 };
-let journeyState={view:null, step:2, start:2, mc:0, reject:false};
-function curJourney(){ return journeys[(journeyState.view||'').replace('j-','')]; }
+let journeyState={key:null, step:0, mc:0, reject:false};
+function curJourney(){ return journeys[journeyState.key]; }
+function journeyBlocks(){ const J=curJourney(); const seen=[]; J.steps.forEach(s=>{ if(!seen.includes(s.block)) seen.push(s.block); }); return seen.map(k=>BLOCKS.find(b=>b.k===k)); }
 function blockState(k){
   const J=curJourney(); const cur=journeyState.step;
   if(cur<J.steps.length && J.steps[cur].block===k) return 'active';
@@ -2254,10 +2451,11 @@ function blockState(k){
   return 'pending';
 }
 function pipelineHTML(){
-  return '<div class="pipeline">'+BLOCKS.map(b=>{
+  const blocks=journeyBlocks();
+  return '<div class="pipeline">'+blocks.map((b,idx)=>{
     const st=blockState(b.k);
     const mark = b.ai?'<span class="pmark ai">AI</span>':(b.mc?'<span class="pmark mc">2\u00d7</span>':'');
-    const inner = st==='done'?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':(BLOCKS.indexOf(b)+1);
+    const inner = st==='done'?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':(idx+1);
     return `<div class="pblock ${st}" style="--pc:${b.c};--pbg:${b.bg}">${mark}<div class="pdot">${inner}</div><div class="plabel">${b.l.replace(/\n/g,'<br>')}</div></div>`;
   }).join('')+'</div>';
 }
@@ -2271,7 +2469,7 @@ function renderJourney(){
   <div class="jrn-title"><h2>${J.title}</h2><div class="sub">${J.sub}</div></div>`;
   h+=`<div class="jrn-banner"><span class="sp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.5L19 9l-5.2 1.5L12 16l-1.8-5.5L5 9l5.2-1.5z" fill="currentColor"/></svg></span>${J.banner}</div>`;
   h+=pipelineHTML();
-  if(done){ h+=`<div class="jrn-done-banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:var(--green);flex:none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Journey complete — the segment is balanced, the reversal is posted and co-signed, and downstream owners are notified. Full maker-checker and evidence trail retained for examination.</div>`; }
+  if(done){ h+=`<div class="jrn-done-banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="color:var(--green);flex:none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> ${J.doneMsg}</div>`; }
   h+='<div class="jsteps">';
   steps.forEach((s,i)=>{
     if(i<step){ // done
@@ -2282,7 +2480,8 @@ function renderJourney(){
       h+=jFacts(s.facts);
       if(s.kind==='ai'){ h+=aiPanelHTML(s); }
       else if(s.kind==='mc'){ h+=mcHTML(s); }
-      else { if(s.src)h+=`<div class="ai-note" style="margin-top:8px;background:var(--ref-bg);border-color:var(--ref-line)"><p style="color:var(--muted)">${s.src}</p></div>`;
+      else { if(s.disc)h+=`<div class="ai-note" style="margin-top:8px"><div class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.5L19 9l-5.2 1.5L12 16l-1.8-5.5L5 9l5.2-1.5z" fill="currentColor"/></svg> AI-Discovery</div><p><b>${s.disc.q}</b><br>${s.disc.a}</p></div>`;
+        if(s.src)h+=`<div class="ai-note" style="margin-top:8px;background:var(--ref-bg);border-color:var(--ref-line)"><p style="color:var(--muted)">${s.src}</p></div>`;
         h+=`<div class="jact"><button class="btn primary" onclick="jAdvance()">${s.action}</button></div>`; }
       h+='</div></div>';
     } else { // pending
